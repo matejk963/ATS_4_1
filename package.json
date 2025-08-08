@@ -1,0 +1,27 @@
+{
+  "name": "ats_4",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "directories": {
+    "doc": "docs",
+    "test": "tests"
+  },
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/matejk963/ATS_4.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/matejk963/ATS_4/issues"
+  },
+  "homepage": "https://github.com/matejk963/ATS_4#readme",
+  "dependencies": {
+    "@modelcontextprotocol/server-filesystem": "^2025.7.29"
+  }
+}

@@ -1,0 +1,102 @@
+name: ATS_4_cpu
+channels:
+  - conda-forge
+  - defaults
+dependencies:
+  # Base Python and core packages (from existing environment)
+  - python=3.11.13
+  - numpy=2.0.1
+  - pandas=2.3.1
+  - pytest=8.4.1
+  - pip=25.1
+  
+  # Scientific Computing (from existing environment)
+  - mkl=2023.1.0           # Intel Math Kernel Library
+  - mkl-service=2.4.0      # MKL services
+  - mkl_fft=1.3.11         # MKL FFT
+  - mkl_random=1.2.8       # MKL random
+  - numexpr=2.11.0         # Fast numerical expression evaluator
+  - bottleneck=1.4.2       # Fast NumPy array functions
+  
+  # Development and Testing Dependencies
+  - pytest-mock>=3.10.0    # Mocking for tests - CRITICAL for GPU mocking
+  - pytest-cov>=4.0.0      # Code coverage
+  - memory-profiler>=0.61  # Memory profiling
+  - psutil=5.9.0           # System monitoring
+  
+  # Code Quality Tools
+  - black                  # Code formatting
+  - flake8                 # Code linting
+  - mypy                   # Type checking
+  
+  # Jupyter and Development Environment (from existing)
+  - jupyter=1.1.1
+  - jupyterlab=4.4.4
+  - ipykernel=6.29.5
+  - notebook=7.4.4
+  
+  # Data Processing (from existing environment)
+  - pyyaml=6.0.2
+  - requests=2.32.4
+  - python-dateutil=2.9.0post0
+  - pytz=2025.2
+  
+  # System Dependencies (from existing environment) 
+  - openssl=3.0.17
+  - zlib=1.2.13
+  - sqlite=3.50.2
+  - readline=8.2
+  - ncurses=6.5
+  - tk=8.6.14
+  - xz=5.6.4
+  
+  # Additional dependencies from existing environment
+  - blas=1.0=mkl
+  - intel-openmp=2023.1.0=hdb19cb5_46306
+  - libgcc-ng=11.2.0=h1234567_1
+  - libstdcxx-ng=11.2.0=h1234567_1
+  - libgomp=11.2.0=h1234567_1
+  - ca-certificates=2025.2.25=h06a4308_0
+  - certifi=2025.7.14=py311h06a4308_0
+  
+  # Pip dependencies
+  - pip:
+    # Development utilities
+    - line-profiler       # Line-by-line profiling
+    - pytest-benchmark    # Performance benchmarking
+    - pytest-xdist        # Parallel test execution
+    
+    # Mock GPU dependencies for CPU-only testing
+    - unittest-mock       # Enhanced mocking capabilities
+
+# Environment variables for CPU-only development
+variables:
+  # Force CPU mode for consistent testing
+  ATS_GPU_FORCE_CPU_MODE: "true"
+  ATS_GPU_DEVELOPMENT: "false"
+  
+  # Development configuration
+  PYTHONPATH: "$CONDA_PREFIX/src:$PYTHONPATH"
+  
+  # Testing configuration
+  PYTEST_DISABLE_PLUGIN_AUTOLOAD: "1"
+  
+  # Ensure no GPU libraries are accidentally loaded
+  CUDA_VISIBLE_DEVICES: ""
+
+# Installation post-setup commands
+post_install:
+  - echo "=== ATS_4 CPU-Only Environment Setup Complete ==="
+  - echo "This environment is configured for CPU-only development and testing."
+  - echo "All GPU operations will use CPU fallback mode."
+  - echo ""
+  - echo "To verify installation:"
+  - echo "  conda activate ATS_4_cpu"
+  - echo "  python -c \"import numpy as np; print('NumPy OK:', np.__version__)\""
+  - echo "  pytest tests/ --collect-only"
+  - echo ""
+  - echo "Environment variables set:"
+  - echo "  ATS_GPU_FORCE_CPU_MODE=true"
+  - echo "  ATS_GPU_DEVELOPMENT=false"
+
+prefix: /home/krajcovic/miniconda3/envs/ATS_4_cpu

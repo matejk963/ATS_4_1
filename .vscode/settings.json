@@ -1,0 +1,17 @@
+{
+    "python.defaultInterpreterPath": "/home/krajcovic/miniconda3/envs/ATS_4/bin/python",
+    "jupyter.defaultKernel": "ATS_4",
+    "python.terminal.activateEnvironment": true,
+    "python.analysis.autoImportCompletions": true,
+    "python.analysis.typeCheckingMode": "basic",
+    "files.exclude": {
+        "**/__pycache__": true,
+        "**/*.pyc": true,
+        "**/backup": true
+    },
+    "python.testing.pytestEnabled": true,
+    "python.testing.pytestArgs": [
+        "tests"
+    ],
+    "python.testing.unittestEnabled": false
+}
